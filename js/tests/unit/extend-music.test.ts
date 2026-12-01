@@ -21,7 +21,7 @@ describe('ExtendMusic', () => {
       const result = await extendMusic.create({
         task_id: 'original-task-123',
         parameter_mode: 'custom',
-        model: 'suno-v5',
+        model: 'suno-v6',
         prompt: 'Continue with uplifting chorus',
         style: 'Pop',
         title: 'Uplifting Chorus',
@@ -37,7 +37,7 @@ describe('ExtendMusic', () => {
           body: {
             task_id: 'original-task-123',
             parameter_mode: 'custom',
-            model: 'suno-v5',
+            model: 'suno-v6',
             prompt: 'Continue with uplifting chorus',
             style: 'Pop',
             title: 'Uplifting Chorus',

@@ -10,7 +10,7 @@ export interface TextToMusicPromptParams extends SunoBaseParams {
   title?: never;
   persona_id?: string;
   persona_type?: PersonaType;
-  /** RunAPI Voice handle; supported for suno-v5.5. */
+  /** RunAPI Voice handle; supported for suno-v6. */
   voice_id?: string;
 }
 
@@ -23,7 +23,7 @@ export interface TextToMusicLyricsParams extends SunoBaseParams {
   title: string;
   persona_id?: string;
   persona_type?: PersonaType;
-  /** RunAPI Voice handle; supported for suno-v5.5. */
+  /** RunAPI Voice handle; supported for suno-v6. */
   voice_id?: string;
   /** Styles to avoid (e.g. "heavy metal, screamo"). */
   negative_tags?: string;
@@ -42,7 +42,7 @@ export interface TextToMusicInstrumentalParams extends SunoBaseParams {
   title: string;
   persona_id?: string;
   persona_type?: PersonaType;
-  /** RunAPI Voice handle; supported for suno-v5.5. */
+  /** RunAPI Voice handle; supported for suno-v6. */
   voice_id?: string;
   negative_tags?: string;
   duration_seconds?: number;

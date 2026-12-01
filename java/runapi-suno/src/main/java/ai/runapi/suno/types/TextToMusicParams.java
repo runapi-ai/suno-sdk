@@ -196,7 +196,7 @@ public final class TextToMusicParams {
       return this;
     }
 
-    /** Sets the RunAPI Voice handle for suno-v5.5. */
+    /** Sets the RunAPI Voice handle for suno-v6. */
     public Builder voiceId(String value) {
       this.voiceId = value;
       return this;

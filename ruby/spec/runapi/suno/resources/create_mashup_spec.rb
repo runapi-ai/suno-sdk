@@ -6,7 +6,7 @@ RSpec.describe RunApi::Suno::Resources::CreateMashup do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/create_mashup" }
-  let(:valid_params) { {upload_url_list: ["https://cdn.runapi.ai/public/samples/audio.mp3", "https://cdn.runapi.ai/public/samples/audio-2.mp3"], vocal_mode: "auto_lyrics", prompt: "blend", model: "suno-v5"} }
+  let(:valid_params) { {upload_url_list: ["https://cdn.runapi.ai/public/samples/audio.mp3", "https://cdn.runapi.ai/public/samples/audio-2.mp3"], vocal_mode: "auto_lyrics", prompt: "blend", model: "suno-v6"} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do

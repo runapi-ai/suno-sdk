@@ -253,3 +253,9 @@ export type CompletedCreateMashupResponse = CreateMashupResponse & { status: 'co
 export type CompletedTextToSoundResponse = TextToSoundResponse & { status: 'completed'; audios: SoundAudio[] };
 export type CompletedValidationPhraseResponse = ValidationPhraseResponse & { status: 'completed'; validation_phrase: string };
 export type CompletedVoiceGenerationResponse = VoiceGenerationResponse & { status: 'completed'; voice_id: string };
+
+/** Spoken audio task result. */
+export interface TextToSpeechResponse extends AsyncTaskResponse {
+  audios?: Audio[];
+}
+export type CompletedTextToSpeechResponse = TextToSpeechResponse & { status: 'completed'; audios: Audio[] };

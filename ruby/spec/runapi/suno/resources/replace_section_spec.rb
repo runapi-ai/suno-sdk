@@ -7,7 +7,7 @@ RSpec.describe RunApi::Suno::Resources::ReplaceSection do
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/replace_section" }
   let(:valid_params) { {task_id: "t1", audio_id: "a1", lyrics: "solo", full_lyrics: "[Verse] solo", tags: "rock", title: "Song", infill_start_time: 10, infill_end_time: 20} }
-  let(:uploaded_params) { {upload_url: "https://cdn.runapi.ai/public/samples/music.mp3", model: "suno-v5.5", lyrics: "solo", full_lyrics: "[Verse] solo", tags: "rock", title: "Song", infill_start_time: 10, infill_end_time: 20} }
+  let(:uploaded_params) { {upload_url: "https://cdn.runapi.ai/public/samples/music.mp3", model: "suno-v6", lyrics: "solo", full_lyrics: "[Verse] solo", tags: "rock", title: "Song", infill_start_time: 10, infill_end_time: 20} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do

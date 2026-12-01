@@ -52,7 +52,7 @@ import { SunoClient } from '@runapi.ai/suno';
 const client = new SunoClient();
 const result = await client.textToMusic.run({
   prompt: 'A chill lo-fi beat with soft vocals',
-  model: 'suno-v5',
+  model: 'suno-v6',
 });
 const audioUrl = result.audios[0].audio_url;
 ```
@@ -63,18 +63,15 @@ const audioUrl = result.audios[0].audio_url;
 - Product docs: https://runapi.ai/docs/api/suno/text-to-music
 - SDK docs: https://runapi.ai/docs/resources/sdks
 - SDK repository: https://github.com/runapi-ai/suno-sdk
-- Pricing and rate limits: https://runapi.ai/models/suno/v4
+- Pricing and rate limits: https://runapi.ai/models/suno/v6
 - Provider comparison: https://runapi.ai/providers/suno
 - Browse all RunAPI models and skills: https://runapi.ai/models
 
 ## Variants
 
-- [v4](https://runapi.ai/models/suno/v4)
-- [v4.5](https://runapi.ai/models/suno/v4.5)
-- [v4.5 all](https://runapi.ai/models/suno/v4.5-all)
-- [v4.5 plus](https://runapi.ai/models/suno/v4.5-plus)
-- [v5](https://runapi.ai/models/suno/v5)
-- [v5.5](https://runapi.ai/models/suno/v5.5)
+- [v6](https://runapi.ai/models/suno/v6)
+- [v6 mini](https://runapi.ai/models/suno/v6-mini)
+- [v6 wild](https://runapi.ai/models/suno/v6-wild)
 
 ## Agent rules
 

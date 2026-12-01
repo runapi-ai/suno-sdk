@@ -16,7 +16,7 @@ Gradle:
 
 ```kotlin
 dependencies {
-  implementation("ai.runapi:runapi-suno:0.5.0")
+  implementation("ai.runapi:runapi-suno:0.6.0")
 }
 ```
 
@@ -26,7 +26,7 @@ Maven:
 <dependency>
   <groupId>ai.runapi</groupId>
   <artifactId>runapi-suno</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
@@ -69,7 +69,7 @@ SunoClient client = SunoClient.builder()
 
 CompletedTextToMusicResponse result = client.textToMusic().run(
     TextToMusicParams.builder()
-        .model(TextToMusicModel.SUNO_V5)
+        .model(TextToMusicModel.SUNO_V6)
         .vocalMode("auto_lyrics")
         .prompt("A chill lo-fi beat with soft vocals")
         .durationSeconds(5)
@@ -95,7 +95,7 @@ SunoClient client = SunoClient.builder()
     .build();
 
 TextToMusicParams params = TextToMusicParams.builder()
-    .model(TextToMusicModel.SUNO_V5)
+    .model(TextToMusicModel.SUNO_V6)
     .vocalMode("auto_lyrics")
     .prompt("A chill lo-fi beat with soft vocals")
     .durationSeconds(5)
@@ -178,7 +178,7 @@ try {
 - Model page: https://runapi.ai/models/suno
 - SDK docs: https://runapi.ai/docs/resources/sdks
 - Product docs: https://runapi.ai/docs/api/suno/text-to-music
-- Pricing and rate limits: https://runapi.ai/models/suno/v4
+- Pricing and rate limits: https://runapi.ai/models/suno/v6
 - Full catalog: https://runapi.ai/models
 - Repository: https://github.com/runapi-ai/suno-sdk
 

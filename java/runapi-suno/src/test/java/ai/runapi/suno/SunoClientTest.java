@@ -109,12 +109,30 @@ import org.junit.jupiter.api.Test;
 
 class SunoClientTest {
   @Test
+  void rawLogRetentionResponses() throws Exception {
+    java.nio.file.Path fixtures = java.nio.file.Paths.get("..", "..", "testdata");
+    java.nio.file.Path musicPath = fixtures.resolve("raw-log-retention-music.json");
+    java.nio.file.Path lyricsPath = fixtures.resolve("raw-log-retention-lyrics.json");
+    org.junit.jupiter.api.Assumptions.assumeTrue(
+        java.nio.file.Files.isRegularFile(musicPath) && java.nio.file.Files.isRegularFile(lyricsPath),
+        "Monorepo testdata fixtures are not bundled in standalone package.");
+    CompletedTextToMusicResponse music = Json.mapper().readValue(
+        musicPath.toFile(), CompletedTextToMusicResponse.class);
+    assertEquals("", music.getAudios().get(0).extraFields().get("id").asText());
+    assertEquals("https://file.runapi.ai/retained-track", music.getAudios().get(0).extraFields().get("audio_url").asText());
+    GenerateLyricsResponse lyrics = Json.mapper().readValue(
+        lyricsPath.toFile(), GenerateLyricsResponse.class);
+    assertEquals("deleted-lyrics", lyrics.getId());
+    assertFalse(lyrics.extraFields().get("payload_retained").asBoolean());
+  }
+
+  @Test
   void audioActionsSendPublicRequestShapes() throws Exception {
     CapturingTransport transport = new CapturingTransport("{\"id\":\"task\",\"status\":\"processing\"}");
     SunoClient client = SunoClient.builder().apiKey("sk-test").transport(transport).build();
 
     client.addSamples().create(AudioActionParams.builder()
-        .model("suno-v5")
+        .model("suno-v6")
         .audioUrl("https://file.runapi.ai/source.mp3")
         .prompt("Add a crisp handclap sample to the chorus")
         .startSeconds(5)
@@ -123,7 +141,7 @@ class SunoClientTest {
 
     assertEquals("/api/v1/suno/add_samples", transport.request.getPath());
     JsonNode body = bodyJson(transport.request);
-    assertEquals("suno-v5", body.get("model").asText());
+    assertEquals("suno-v6", body.get("model").asText());
     assertEquals("Add a crisp handclap sample to the chorus", body.get("prompt").asText());
     assertEquals(5.0, body.get("start_seconds").asDouble());
     assertEquals(20.0, body.get("end_seconds").asDouble());
@@ -135,7 +153,7 @@ class SunoClientTest {
     SunoClient client = SunoClient.builder().apiKey("sk-test").transport(transport).build();
 
     client.inspireMusic().create(InspireMusicParams.builder()
-        .model("suno-v5")
+        .model("suno-v6")
         .audioUrls(Arrays.asList(
             "https://file.runapi.ai/inspiration-one.mp3",
             "https://file.runapi.ai/inspiration-two.mp3"))
@@ -151,7 +169,7 @@ class SunoClientTest {
   @Test
   void audioActionsExposeCreateGetAndRunWithRequestOptions() {
     AudioActionParams sourceTaskParams = AudioActionParams.builder()
-        .model("suno-v5")
+        .model("suno-v6")
         .sourceTaskId("task_source")
         .audioId("audio_source")
         .build();
@@ -172,7 +190,7 @@ class SunoClientTest {
     SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
     CompletedAudioActionResponse runResponse = runClient.addSamples().run(
         AudioActionParams.builder()
-            .model("suno-v5")
+            .model("suno-v6")
             .audioUrl("https://file.runapi.ai/source.mp3")
             .startSeconds(5)
             .endSeconds(20)
@@ -193,10 +211,10 @@ class SunoClientTest {
 
   @Test
   void openValueClassesSerializeAsScalarStrings() throws Exception {
-    String json = Json.mapper().writeValueAsString(new TextToSoundModel("suno-v5"));
+    String json = Json.mapper().writeValueAsString(new TextToSoundModel("suno-v6"));
 
-    assertEquals("\"suno-v5\"", json);
-    assertEquals(new TextToSoundModel("suno-v5"), Json.mapper().readValue(json, TextToSoundModel.class));
+    assertEquals("\"suno-v6\"", json);
+    assertEquals(new TextToSoundModel("suno-v6"), Json.mapper().readValue(json, TextToSoundModel.class));
   }
 
   @Test
@@ -207,7 +225,7 @@ class SunoClientTest {
     client.textToSound().create(
         TextToSoundParams.builder()
             .prompt("A small red cube on a plain white table, studio product photo")
-            .model(TextToSoundModel.SUNO_V5)
+            .model(TextToSoundModel.SUNO_V6)
             .build()
     );
 
@@ -260,7 +278,7 @@ class SunoClientTest {
     CompletedTextToSoundResponse response = client.textToSound().run(
         TextToSoundParams.builder()
             .prompt("A small red cube on a plain white table, studio product photo")
-            .model(TextToSoundModel.SUNO_V5)
+            .model(TextToSoundModel.SUNO_V6)
             .build(),
         RequestOptions.builder().pollingInterval(Duration.ofMillis(1)).pollingMaxWait(Duration.ofSeconds(1)).build());
 
@@ -282,7 +300,7 @@ class SunoClientTest {
         () -> client.textToSound().run(
                 TextToSoundParams.builder()
                     .prompt("A small red cube on a plain white table, studio product photo")
-                    .model(TextToSoundModel.SUNO_V5)
+                    .model(TextToSoundModel.SUNO_V6)
                     .build(),
             RequestOptions.builder().pollingInterval(Duration.ofMillis(1)).pollingMaxWait(Duration.ofSeconds(1)).build()));
   }
@@ -325,7 +343,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.addInstrumental().create(
               AddInstrumentalParams.builder()
-                  .model(AddInstrumentalModel.SUNO_V4_5_PLUS)
+                  .model(AddInstrumentalModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-vocals.mp3")
                   .title("City Lights")
                   .tags("acoustic pop")
@@ -337,7 +355,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.addInstrumental().create(
               AddInstrumentalParams.builder()
-                  .model(AddInstrumentalModel.SUNO_V4_5_PLUS)
+                  .model(AddInstrumentalModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-vocals.mp3")
                   .title("City Lights")
                   .tags("acoustic pop")
@@ -359,7 +377,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedAddInstrumentalResponse runResponse = runClient.addInstrumental().run(
               AddInstrumentalParams.builder()
-                  .model(AddInstrumentalModel.SUNO_V4_5_PLUS)
+                  .model(AddInstrumentalModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-vocals.mp3")
                   .title("City Lights")
                   .tags("acoustic pop")
@@ -374,7 +392,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.addInstrumental().run(
               AddInstrumentalParams.builder()
-                  .model(AddInstrumentalModel.SUNO_V4_5_PLUS)
+                  .model(AddInstrumentalModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-vocals.mp3")
                   .title("City Lights")
                   .tags("acoustic pop")
@@ -389,7 +407,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.addVocals().create(
               AddVocalsParams.builder()
-                  .model(AddVocalsModel.SUNO_V4_5_PLUS)
+                  .model(AddVocalsModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-instrumental.mp3")
                   .lyrics("City lights reflect in the rain.")
                   .title("City Lights")
@@ -402,7 +420,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.addVocals().create(
               AddVocalsParams.builder()
-                  .model(AddVocalsModel.SUNO_V4_5_PLUS)
+                  .model(AddVocalsModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-instrumental.mp3")
                   .lyrics("City lights reflect in the rain.")
                   .title("City Lights")
@@ -425,7 +443,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedAddVocalsResponse runResponse = runClient.addVocals().run(
               AddVocalsParams.builder()
-                  .model(AddVocalsModel.SUNO_V4_5_PLUS)
+                  .model(AddVocalsModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-instrumental.mp3")
                   .lyrics("City lights reflect in the rain.")
                   .title("City Lights")
@@ -441,7 +459,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.addVocals().run(
               AddVocalsParams.builder()
-                  .model(AddVocalsModel.SUNO_V4_5_PLUS)
+                  .model(AddVocalsModel.SUNO_V6)
                   .uploadUrl("https://file.runapi.ai/source-instrumental.mp3")
                   .lyrics("City lights reflect in the rain.")
                   .title("City Lights")
@@ -551,7 +569,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.coverAudio().create(
               CoverAudioParams.builder()
-                  .model(CoverAudioModel.SUNO_V4)
+                  .model(CoverAudioModel.SUNO_V6)
                   .uploadUrl("https://cdn.runapi.ai/public/samples/image.jpg")
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -562,7 +580,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.coverAudio().create(
               CoverAudioParams.builder()
-                  .model(CoverAudioModel.SUNO_V4)
+                  .model(CoverAudioModel.SUNO_V6)
                   .uploadUrl("https://cdn.runapi.ai/public/samples/image.jpg")
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -583,7 +601,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedCoverAudioResponse runResponse = runClient.coverAudio().run(
               CoverAudioParams.builder()
-                  .model(CoverAudioModel.SUNO_V4)
+                  .model(CoverAudioModel.SUNO_V6)
                   .uploadUrl("https://cdn.runapi.ai/public/samples/image.jpg")
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -597,7 +615,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.coverAudio().run(
               CoverAudioParams.builder()
-                  .model(CoverAudioModel.SUNO_V4)
+                  .model(CoverAudioModel.SUNO_V6)
                   .uploadUrl("https://cdn.runapi.ai/public/samples/image.jpg")
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -611,7 +629,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.createMashup().create(
               CreateMashupParams.builder()
-                  .model(CreateMashupModel.SUNO_V4)
+                  .model(CreateMashupModel.SUNO_V6)
                   .uploadUrlList(java.util.Arrays.asList("https://cdn.runapi.ai/public/samples/image.jpg", "https://cdn.runapi.ai/public/samples/image.jpg"))
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -622,7 +640,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.createMashup().create(
               CreateMashupParams.builder()
-                  .model(CreateMashupModel.SUNO_V4)
+                  .model(CreateMashupModel.SUNO_V6)
                   .uploadUrlList(java.util.Arrays.asList("https://cdn.runapi.ai/public/samples/image.jpg", "https://cdn.runapi.ai/public/samples/image.jpg"))
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -643,7 +661,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedCreateMashupResponse runResponse = runClient.createMashup().run(
               CreateMashupParams.builder()
-                  .model(CreateMashupModel.SUNO_V4)
+                  .model(CreateMashupModel.SUNO_V6)
                   .uploadUrlList(java.util.Arrays.asList("https://cdn.runapi.ai/public/samples/image.jpg", "https://cdn.runapi.ai/public/samples/image.jpg"))
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -657,7 +675,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.createMashup().run(
               CreateMashupParams.builder()
-                  .model(CreateMashupModel.SUNO_V4)
+                  .model(CreateMashupModel.SUNO_V6)
                   .uploadUrlList(java.util.Arrays.asList("https://cdn.runapi.ai/public/samples/image.jpg", "https://cdn.runapi.ai/public/samples/image.jpg"))
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -671,7 +689,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.extendMusic().create(
               ExtendMusicParams.builder()
-                  .model(ExtendMusicModel.SUNO_V4)
+                  .model(ExtendMusicModel.SUNO_V6)
                   .audioUrl("https://file.runapi.ai/source-audio.mp3")
                   .parameterMode("source")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -682,7 +700,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.extendMusic().create(
               ExtendMusicParams.builder()
-                  .model(ExtendMusicModel.SUNO_V4)
+                  .model(ExtendMusicModel.SUNO_V6)
                   .audioUrl("https://file.runapi.ai/source-audio.mp3")
                   .parameterMode("source")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -703,7 +721,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedExtendMusicResponse runResponse = runClient.extendMusic().run(
               ExtendMusicParams.builder()
-                  .model(ExtendMusicModel.SUNO_V4)
+                  .model(ExtendMusicModel.SUNO_V6)
                   .audioUrl("https://file.runapi.ai/source-audio.mp3")
                   .parameterMode("source")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -717,7 +735,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.extendMusic().run(
               ExtendMusicParams.builder()
-                  .model(ExtendMusicModel.SUNO_V4)
+                  .model(ExtendMusicModel.SUNO_V6)
                   .audioUrl("https://file.runapi.ai/source-audio.mp3")
                   .parameterMode("source")
                   .prompt("A small red cube on a plain white table, studio product photo")
@@ -1056,7 +1074,7 @@ class SunoClientTest {
       assertNotNull(uploadCreateClient.replaceSection().create(
               ReplaceSectionParams.builder()
                   .uploadUrl("https://cdn.runapi.ai/public/samples/music.mp3")
-                  .model(ReplaceSectionModel.SUNO_V5_5)
+                  .model(ReplaceSectionModel.SUNO_V6)
                   .lyrics("sample")
                   .fullLyrics("sample")
                   .tags("sample")
@@ -1067,7 +1085,7 @@ class SunoClientTest {
       ));
       JsonNode uploadBody = bodyJson(uploadCreateTransport.request);
       assertEquals("https://cdn.runapi.ai/public/samples/music.mp3", uploadBody.get("upload_url").asText());
-      assertEquals("suno-v5.5", uploadBody.get("model").asText());
+      assertEquals("suno-v6", uploadBody.get("model").asText());
 
       CapturingTransport getTransport = new CapturingTransport("{\"id\":\"task_replace_section\",\"status\":\"completed\",\"track\":{\"url\":\"https://file.runapi.ai/generated\"}}");
       SunoClient getClient = SunoClient.builder().apiKey("sk-test").transport(getTransport).build();
@@ -1171,7 +1189,7 @@ class SunoClientTest {
       SunoClient createClient = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
       assertNotNull(createClient.textToMusic().create(
               TextToMusicParams.builder()
-                  .model(TextToMusicModel.SUNO_V4)
+                  .model(TextToMusicModel.SUNO_V6)
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
                   .build()
@@ -1181,7 +1199,7 @@ class SunoClientTest {
       SunoClient voiceClient = SunoClient.builder().apiKey("sk-test").transport(voiceTransport).build();
       assertNotNull(voiceClient.textToMusic().create(
               TextToMusicParams.builder()
-                  .model(TextToMusicModel.SUNO_V5_5)
+                  .model(TextToMusicModel.SUNO_V6)
                   .vocalMode("exact_lyrics")
                   .lyrics("[Verse] hello")
                   .style("acoustic pop")
@@ -1194,7 +1212,7 @@ class SunoClientTest {
       SunoClient createWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(createWithOptionsTransport).build();
       assertNotNull(createWithOptionsClient.textToMusic().create(
               TextToMusicParams.builder()
-                  .model(TextToMusicModel.SUNO_V4)
+                  .model(TextToMusicModel.SUNO_V6)
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
                   .build(),
@@ -1214,7 +1232,7 @@ class SunoClientTest {
       SunoClient runClient = SunoClient.builder().apiKey("sk-test").transport(runTransport).build();
       CompletedTextToMusicResponse runResponse = runClient.textToMusic().run(
               TextToMusicParams.builder()
-                  .model(TextToMusicModel.SUNO_V4)
+                  .model(TextToMusicModel.SUNO_V6)
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
                   .build(),
@@ -1227,7 +1245,7 @@ class SunoClientTest {
       SunoClient runWithOptionsClient = SunoClient.builder().apiKey("sk-test").transport(runWithOptionsTransport).build();
       assertNotNull(runWithOptionsClient.textToMusic().run(
               TextToMusicParams.builder()
-                  .model(TextToMusicModel.SUNO_V4)
+                  .model(TextToMusicModel.SUNO_V6)
                   .vocalMode("auto_lyrics")
                   .prompt("A small red cube on a plain white table, studio product photo")
                   .build(),
@@ -1241,7 +1259,7 @@ class SunoClientTest {
       assertNotNull(createClient.textToSound().create(
               TextToSoundParams.builder()
                   .prompt("A small red cube on a plain white table, studio product photo")
-                  .model(TextToSoundModel.SUNO_V5)
+                  .model(TextToSoundModel.SUNO_V6)
                   .build()
       ));
 
@@ -1250,7 +1268,7 @@ class SunoClientTest {
       assertNotNull(createWithOptionsClient.textToSound().create(
               TextToSoundParams.builder()
                   .prompt("A small red cube on a plain white table, studio product photo")
-                  .model(TextToSoundModel.SUNO_V5)
+                  .model(TextToSoundModel.SUNO_V6)
                   .build(),
           RequestOptions.none()));
 
@@ -1269,7 +1287,7 @@ class SunoClientTest {
       CompletedTextToSoundResponse runResponse = runClient.textToSound().run(
               TextToSoundParams.builder()
                   .prompt("A small red cube on a plain white table, studio product photo")
-                  .model(TextToSoundModel.SUNO_V5)
+                  .model(TextToSoundModel.SUNO_V6)
                   .build(),
           RequestOptions.builder().pollingInterval(Duration.ofMillis(1)).pollingMaxWait(Duration.ofSeconds(1)).build());
       assertNotNull(runResponse);
@@ -1281,7 +1299,7 @@ class SunoClientTest {
       assertNotNull(runWithOptionsClient.textToSound().run(
               TextToSoundParams.builder()
                   .prompt("A small red cube on a plain white table, studio product photo")
-                  .model(TextToSoundModel.SUNO_V5)
+                  .model(TextToSoundModel.SUNO_V6)
                   .build(),
           RequestOptions.builder().pollingInterval(Duration.ofMillis(1)).pollingMaxWait(Duration.ofSeconds(1)).build()));
     }
@@ -1550,7 +1568,7 @@ class SunoClientTest {
     SunoClient client = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
 
     client.musicFromSample().create(MusicFromSampleParams.builder()
-        .model(MusicFromSampleModel.SUNO_V5)
+        .model(MusicFromSampleModel.SUNO_V6)
         .audioUrl("https://file.runapi.ai/sample.wav")
         .prompt("Add this sample")
         .startSeconds(2.5)
@@ -1561,7 +1579,7 @@ class SunoClientTest {
     assertEquals("POST", createTransport.request.getMethod().name());
     assertEquals("/api/v1/music_from_sample", createTransport.request.getPath());
     JsonNode body = bodyJson(createTransport.request);
-    assertEquals("suno-v5", body.get("model").asText());
+    assertEquals("suno-v6", body.get("model").asText());
     assertEquals("https://file.runapi.ai/sample.wav", body.get("audio_url").asText());
     assertEquals(2.5, body.get("start_seconds").asDouble());
     assertEquals(8.5, body.get("end_seconds").asDouble());
@@ -1597,6 +1615,26 @@ class SunoClientTest {
     assertEquals("/api/v1/personas", transport.posted.getPath());
     assertEquals("GET", transport.polled.getMethod().name());
     assertEquals("/api/v1/tasks/tsk_persona", transport.polled.getPath());
+  }
+
+  @Test
+  void textToSpeechCreatesAndDecodesAudio() throws Exception {
+    CapturingTransport createTransport = new CapturingTransport("{\"id\":\"speech-1\",\"status\":\"processing\"}");
+    SunoClient client = SunoClient.builder().apiKey("sk-test").transport(createTransport).build();
+    assertEquals("speech-1", client.textToSpeech().create(ai.runapi.suno.types.TextToSpeechParams.builder()
+        .model("suno-speech").customMode(false).prompt("A welcome message").build()).getId());
+    assertEquals("POST", createTransport.request.getMethod().name());
+    assertEquals("/api/v1/suno/text_to_speech", createTransport.request.getPath());
+    assertFalse(bodyJson(createTransport.request).get("custom_mode").asBoolean());
+    assertEquals("A welcome message", bodyJson(createTransport.request).get("prompt").asText());
+    CapturingTransport getTransport = new CapturingTransport("{\"id\":\"speech-1\",\"status\":\"completed\",\"audios\":[{\"id\":\"audio-1\",\"audio_url\":\"https://file.runapi.ai/speech.mp3\",\"duration\":2.5}]}");
+    client = SunoClient.builder().apiKey("sk-test").transport(getTransport).build();
+    ai.runapi.suno.types.TextToSpeechResponse response = client.textToSpeech().get("speech-1");
+    assertEquals("GET", getTransport.request.getMethod().name());
+    assertEquals("/api/v1/suno/text_to_speech/speech-1", getTransport.request.getPath());
+    assertEquals("audio-1", response.getAudios().get(0).getId());
+    assertEquals("https://file.runapi.ai/speech.mp3", response.getAudios().get(0).getAudioUrl());
+    assertEquals(2.5, response.getAudios().get(0).getDuration());
   }
 
   private static JsonNode bodyJson(HttpRequest request) throws Exception {

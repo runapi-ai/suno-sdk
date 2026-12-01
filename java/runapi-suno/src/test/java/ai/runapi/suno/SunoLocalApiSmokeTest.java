@@ -53,7 +53,7 @@ import ai.runapi.suno.types.TextToSoundResponse;
           client.textToSound().run(
               TextToSoundParams.builder()
                   .prompt("A small red cube on a plain white table, studio product photo")
-                  .model(TextToSoundModel.SUNO_V5)
+                  .model(TextToSoundModel.SUNO_V6)
                   .build(),
               RequestOptions.builder()
                   .pollingInterval(Duration.ofMillis(1))

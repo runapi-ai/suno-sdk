@@ -1,5 +1,36 @@
 # Changelog
 
+## [python/v0.8.0](https://github.com/runapi-ai/suno-sdk/releases/tag/python%2Fv0.8.0) - 2026-12-01
+
+### Breaking
+- Require Python 3.10 or newer.
+  Migration: Upgrade the Python runtime to 3.10 or newer before installing or upgrading this package.
+
+### Added
+- Add Suno Speech generation from a description or an exact script with asynchronous task retrieval.
+
+### Changed
+- Make the Suno add-samples start_seconds argument optional and default it to 0 seconds.
+- Remove retired Suno v4/v4.5/v5/v5.5 model enum values from Suno SDK types and unify defaults and examples on `suno-v6` (`suno-v6`, `suno-v6-mini`, `suno-v6-wild`).
+
+## [js/v0.7.0](https://github.com/runapi-ai/suno-sdk/releases/tag/js%2Fv0.7.0), [go/v0.7.0](https://github.com/runapi-ai/suno-sdk/releases/tag/go%2Fv0.7.0) - 2026-12-01
+
+### Added
+- Add Suno Speech generation from a description or an exact script with asynchronous task retrieval.
+
+### Changed
+- Make the Suno add-samples start_seconds argument optional and default it to 0 seconds.
+- Remove retired Suno v4/v4.5/v5/v5.5 model enum values from Suno SDK types and unify defaults and examples on `suno-v6` (`suno-v6`, `suno-v6-mini`, `suno-v6-wild`).
+
+## [ruby/v0.7.0](https://github.com/runapi-ai/suno-sdk/releases/tag/ruby%2Fv0.7.0), [java/v0.6.0](https://github.com/runapi-ai/suno-sdk/releases/tag/java%2Fv0.6.0) - 2026-12-01
+
+### Added
+- Add Suno Speech generation from a description or an exact script with asynchronous task retrieval.
+
+### Changed
+- Remove retired Suno v4/v4.5/v5/v5.5 model enum values from Suno SDK types and unify defaults and examples on `suno-v6` (`suno-v6`, `suno-v6-mini`, `suno-v6-wild`).
+
+
 ## [python/v0.7.0](https://github.com/runapi-ai/suno-sdk/releases/tag/python%2Fv0.7.0) - 2026-11-04
 
 ### Breaking

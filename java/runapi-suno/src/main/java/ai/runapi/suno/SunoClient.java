@@ -35,6 +35,7 @@ import ai.runapi.suno.resources.ReplaceSectionResource;
 import ai.runapi.suno.resources.SeparateAudioStemsResource;
 import ai.runapi.suno.resources.TextToMusicResource;
 import ai.runapi.suno.resources.TextToSoundResource;
+import ai.runapi.suno.resources.TextToSpeechResource;
 import ai.runapi.suno.resources.VisualizeMusicResource;
 import ai.runapi.suno.resources.VoiceToValidationPhraseResource;
 
@@ -64,6 +65,7 @@ public final class SunoClient extends BaseClient {
   private final SeparateAudioStemsResource separateAudioStems;
   private final TextToMusicResource textToMusic;
   private final TextToSoundResource textToSound;
+  private final TextToSpeechResource textToSpeech;
   private final VisualizeMusicResource visualizeMusic;
   private final VoiceToValidationPhraseResource voiceToValidationPhrase;
   private final AudioExportsResource audioExports;
@@ -100,6 +102,7 @@ public final class SunoClient extends BaseClient {
     this.separateAudioStems = new SeparateAudioStemsResource(transport(), options());
     this.textToMusic = new TextToMusicResource(transport(), options());
     this.textToSound = new TextToSoundResource(transport(), options());
+    this.textToSpeech = new TextToSpeechResource(transport(), options());
     this.visualizeMusic = new VisualizeMusicResource(transport(), options());
     this.voiceToValidationPhrase = new VoiceToValidationPhraseResource(transport(), options());
     this.audioExports = new AudioExportsResource(transport(), options());
@@ -213,6 +216,11 @@ public final class SunoClient extends BaseClient {
   /** Text To Music operations. */
   public TextToMusicResource textToMusic() {
     return textToMusic;
+  }
+
+  /** Generates spoken audio from a description or an exact script. */
+  public TextToSpeechResource textToSpeech() {
+    return textToSpeech;
   }
 
   /** Text To Sound operations. */

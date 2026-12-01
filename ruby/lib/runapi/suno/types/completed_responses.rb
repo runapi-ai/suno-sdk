@@ -59,6 +59,10 @@ module RunApi
         required :audios, [-> { Audio }]
       end
 
+      class CompletedTextToSpeechResponse < TextToSpeechResponse
+        required :audios, [-> { Audio }]
+      end
+
       class CompletedTextToSoundResponse < TextToSoundResponse
         required :audios, [-> { SoundAudio }]
       end

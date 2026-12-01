@@ -6,7 +6,7 @@ RSpec.describe RunApi::Suno::Resources::TextToSound do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/text_to_sound" }
-  let(:valid_params) { {prompt: "rain", model: "suno-v5"} }
+  let(:valid_params) { {prompt: "rain", model: "suno-v6"} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do

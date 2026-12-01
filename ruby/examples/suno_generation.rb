@@ -25,7 +25,7 @@ run_example("1. Prompt Brief Generation") do
   result = client.text_to_music.run(
     vocal_mode: "auto_lyrics",
     prompt: "A chill lo-fi beat with warm piano melodies",
-    model: "suno-v4.5-plus"
+    model: "suno-v6"
   )
   puts "Status: #{result["status"]}"
   gen_task_id = result["id"]
@@ -43,7 +43,7 @@ run_example("2. Exact Lyrics Generation") do
     style: "Classical, Ambient, Piano",
     title: "Morning Light",
     lyrics: "[Verse]\nSunlight filters through the window\nA new day begins with hope",
-    model: "suno-v5"
+    model: "suno-v6"
   )
   puts "Status: #{result["status"]}"
   result["audios"]&.each_with_index do |audio, i|
@@ -65,7 +65,7 @@ run_example("4. Extension") do
   ext_result = client.extend_music.run(
     audio_id: gen_audio_id || raise("No audio_id"),
     parameter_mode: "custom",
-    model: "suno-v4.5-plus",
+    model: "suno-v6",
     prompt: "Continue with a soaring chorus",
     style: "Pop, Uplifting",
     title: "Soaring Chorus",
@@ -82,7 +82,7 @@ run_example("5. Upload and Extension") do
     upload_url: gen_audio_url,
     parameter_mode: "source",
     prompt: "Continue with a soaring chorus",
-    model: "suno-v4.5-plus",
+    model: "suno-v6",
     continue_at: 30.0
   )
   puts "Status: #{ue_result["status"]}"
@@ -105,7 +105,7 @@ run_example("7. Upload and Cover") do
     upload_url: gen_audio_url,
     vocal_mode: "auto_lyrics",
     prompt: "A relaxing cover version",
-    model: "suno-v4.5-plus"
+    model: "suno-v6"
   )
   puts "Status: #{uc_result["status"]}"
 end
@@ -154,7 +154,7 @@ run_example("11. Instrumentals") do
     title: "Instrumental Mix",
     negative_tags: "vocals, singing",
     tags: "piano, ambient, chill",
-    model: "suno-v4.5-plus"
+    model: "suno-v6"
   )
   puts "Status: #{inst_result["status"]}"
 end
@@ -169,7 +169,7 @@ run_example("12. Vocals") do
     title: "Vocal Layer",
     negative_tags: "screaming, harsh",
     style: "Pop, Soft",
-    model: "suno-v4.5-plus"
+    model: "suno-v6"
   )
   puts "Status: #{vocal_result["status"]}"
 end
@@ -244,7 +244,7 @@ task = client.text_to_music.create(
   vocal_mode: "instrumental",
   style: "Electronic, Dance",
   title: "Neon Pulse",
-  model: "suno-v4.5-plus"
+  model: "suno-v6"
 )
 raise "Failed to create task" unless task["id"]
 puts "Task ID: #{task["id"]}"
@@ -264,7 +264,7 @@ end
 # 19. Error handling
 puts "\n=== 19. Error Handling ==="
 begin
-  client.text_to_music.create(model: "suno-v4.5-plus")
+  client.text_to_music.create(model: "suno-v6")
 rescue RunApi::Core::ValidationError => e
   puts "Caught ValidationError: #{e.message}"
 end

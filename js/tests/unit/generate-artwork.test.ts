@@ -21,7 +21,7 @@ describe('GenerateArtwork', () => {
       const result = await generateArtwork.create({
         task_id: 'original-task-123',
         style: 'Jazz',
-        model: 'suno-v4.5-plus',
+        model: 'suno-v6',
       });
 
       expect(mockHttp.request).toHaveBeenCalledWith(
@@ -31,7 +31,7 @@ describe('GenerateArtwork', () => {
           body: {
             task_id: 'original-task-123',
             style: 'Jazz',
-            model: 'suno-v4.5-plus',
+            model: 'suno-v6',
           },
         }
       );

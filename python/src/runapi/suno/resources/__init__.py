@@ -22,6 +22,7 @@ from .replace_section import ReplaceSection
 from .separate_audio_stems import SeparateAudioStems
 from .text_to_music import TextToMusic
 from .text_to_sound import TextToSound
+from .text_to_speech import TextToSpeech
 from .visualize_music import VisualizeMusic
 from .voice_to_validation_phrase import VoiceToValidationPhrase
 from .personas import Personas
@@ -53,6 +54,7 @@ __all__ = [
     "ReplaceSection",
     "CreateMashup",
     "TextToSound",
+    "TextToSpeech",
     "VoiceToValidationPhrase",
     "RegenerateValidationPhrase",
     "GenerateVoice",

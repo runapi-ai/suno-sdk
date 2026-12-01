@@ -8,7 +8,7 @@ RSpec.describe RunApi::Suno::Resources::MusicFromSample do
   let(:endpoint) { "/api/v1/music_from_sample" }
   let(:valid_params) do
     {
-      model: "suno-v5",
+      model: "suno-v6",
       audio_url: "https://file.runapi.ai/source.mp3",
       prompt: "Build a full song around this hook",
       start_seconds: 5,

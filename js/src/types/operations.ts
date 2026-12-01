@@ -277,9 +277,31 @@ export interface MusicFromSampleParams {
   audio_url: string;
   /** Optional description of the sample to add. */
   prompt?: string;
-  /** Start of the sample range in seconds. */
-  start_seconds: number;
+  /** Start of the sample range in seconds; defaults to 0. */
+  start_seconds?: number;
   /** End of the sample range in seconds; must exceed `start_seconds`. */
   end_seconds: number;
   callback_url?: string;
 }
+
+/** Generates spoken audio in description or exact-script mode. */
+export type TextToSpeechParams = {
+  model: 'suno-speech';
+  callback_url?: string;
+} & ({
+  custom_mode: false;
+  prompt: string;
+  script?: never;
+  tone?: never;
+  variety?: never;
+  vocal_gender?: never;
+  background_music?: never;
+} | {
+  custom_mode: true;
+  script: string;
+  prompt?: never;
+  tone?: string;
+  variety?: number;
+  vocal_gender?: 'male' | 'female';
+  background_music?: boolean;
+});

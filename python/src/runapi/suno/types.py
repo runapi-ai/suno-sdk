@@ -10,14 +10,8 @@ MODELS = [
     "suno-v6",
     "suno-v6-wild",
     "suno-v6-mini",
-    "suno-v5.5",
-    "suno-v5",
-    "suno-v4.5-plus",
-    "suno-v4.5-all",
-    "suno-v4.5",
-    "suno-v4",
 ]
-SOUND_MODELS = ["suno-v5", "suno-v5.5"]
+SOUND_MODELS = ["suno-v6"]
 SOUND_KEYS = [
     "Cm",
     "C#m",
@@ -461,7 +455,6 @@ class MusicVisualizationParams(_AudioReferenceRequiredParams, total=False):
 class _MusicFromSampleRequiredParams(TypedDict):
     model: str
     audio_url: str
-    start_seconds: float
     end_seconds: float
 
 
@@ -469,6 +462,7 @@ class MusicFromSampleParams(_MusicFromSampleRequiredParams, total=False):
     """Parameters for creating music guided by an uploaded audio sample."""
 
     prompt: str
+    start_seconds: float
     callback_url: str
 
 
@@ -565,3 +559,11 @@ class CompletedMusicFromSampleResponse(MusicFromSampleResponse):
     """Narrowed music-from-sample response once polling observes completion."""
 
     audios = required([lambda: Audio])
+
+
+class TextToSpeechResponse(AsyncTaskResponse):
+    audios = optional([Audio])
+
+
+class CompletedTextToSpeechResponse(TextToSpeechResponse):
+    audios = required([Audio])

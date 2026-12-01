@@ -6,7 +6,7 @@ RSpec.describe RunApi::Suno::Resources::ExtendMusic do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/extend_music" }
-  let(:valid_params) { {audio_id: "a1", parameter_mode: "source", model: "suno-v5"} }
+  let(:valid_params) { {audio_id: "a1", parameter_mode: "source", model: "suno-v6"} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do
@@ -23,7 +23,7 @@ RSpec.describe RunApi::Suno::Resources::ExtendMusic do
       params = {
         audio_url: "https://cdn.runapi.ai/public/samples/audio.mp3",
         parameter_mode: "custom",
-        model: "suno-v5",
+        model: "suno-v6",
         lyrics: "[Verse] extend this chorus",
         style: "pop",
         title: "Extended Song",

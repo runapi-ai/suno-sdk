@@ -1,3 +1,4 @@
+import { existsSync, readFileSync } from 'node:fs';
 import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { TextToMusic } from '../../src/resources/text-to-music';
 import type { HttpClient } from '@runapi.ai/core';
@@ -22,7 +23,7 @@ describe('TextToMusic', () => {
         lyrics: '[Verse] hello',
         style: 'acoustic pop',
         title: 'Hello',
-        model: 'suno-v5.5',
+        model: 'suno-v6',
         voice_id: 'res_voice_handle',
       });
 
@@ -39,7 +40,7 @@ describe('TextToMusic', () => {
       const result = await textToMusic.create({
         vocal_mode: 'auto_lyrics',
         prompt: 'A chill lo-fi beat',
-        model: 'suno-v4.5-plus',
+        model: 'suno-v6',
       });
 
       expect(mockHttp.request).toHaveBeenCalledWith(
@@ -49,7 +50,7 @@ describe('TextToMusic', () => {
           body: {
             vocal_mode: 'auto_lyrics',
             prompt: 'A chill lo-fi beat',
-            model: 'suno-v4.5-plus',
+            model: 'suno-v6',
           },
         }
       );
@@ -64,7 +65,7 @@ describe('TextToMusic', () => {
       await textToMusic.create({
         vocal_mode: 'auto_lyrics',
         prompt: 'A warm acoustic pop song',
-        model: 'suno-v5',
+        model: 'suno-v6',
         persona_id: 'persona-style',
         persona_type: 'style',
       });
@@ -76,7 +77,7 @@ describe('TextToMusic', () => {
           body: {
             vocal_mode: 'auto_lyrics',
             prompt: 'A warm acoustic pop song',
-            model: 'suno-v5',
+            model: 'suno-v6',
             persona_id: 'persona-style',
             persona_type: 'style',
           },
@@ -94,7 +95,7 @@ describe('TextToMusic', () => {
         lyrics: '[Verse] Soft piano melodies',
         style: 'Classical',
         title: 'Peaceful Piano',
-        model: 'suno-v4',
+        model: 'suno-v6',
       });
 
       expect(mockHttp.request).toHaveBeenCalledWith(
@@ -106,7 +107,7 @@ describe('TextToMusic', () => {
             lyrics: '[Verse] Soft piano melodies',
             style: 'Classical',
             title: 'Peaceful Piano',
-            model: 'suno-v4',
+            model: 'suno-v6',
           },
         }
       );
@@ -123,7 +124,7 @@ describe('TextToMusic', () => {
         lyrics: '[Verse] Upbeat rhythm',
         style: 'Pop',
         title: 'Upbeat Rhythm',
-        model: 'suno-v5',
+        model: 'suno-v6',
         callback_url: 'https://your-domain.com/webhook',
         vocal_gender: 'male',
         persona_id: 'persona_123',
@@ -141,7 +142,7 @@ describe('TextToMusic', () => {
             lyrics: '[Verse] Upbeat rhythm',
             style: 'Pop',
             title: 'Upbeat Rhythm',
-            model: 'suno-v5',
+            model: 'suno-v6',
             callback_url: 'https://your-domain.com/webhook',
             vocal_gender: 'male',
             persona_id: 'persona_123',
@@ -257,11 +258,30 @@ describe('TextToMusic', () => {
       const result = await textToMusic.run({
         vocal_mode: 'auto_lyrics',
         prompt: 'Test music',
-        model: 'suno-v5',
+        model: 'suno-v6',
       });
 
       expect(result.status).toBe('completed');
       expect(result.audios).toHaveLength(1);
     });
+  });
+});
+
+describe('raw log retention responses', () => {
+  it('decodes media with cleared ids and deleted lyrics through resources', async (ctx) => {
+    const musicUrl = new URL('../../../../../testdata/raw-log-retention-music.json', import.meta.url);
+    const lyricsUrl = new URL('../../../../../testdata/raw-log-retention-lyrics.json', import.meta.url);
+    if (!existsSync(musicUrl) || !existsSync(lyricsUrl)) {
+      ctx.skip();
+      return;
+    }
+    const music = JSON.parse(readFileSync(musicUrl, 'utf8'));
+    const lyrics = JSON.parse(readFileSync(lyricsUrl, 'utf8'));
+    const http = { request: vi.fn().mockResolvedValueOnce(music).mockResolvedValueOnce(lyrics) };
+    const result = await new TextToMusic(http).get('retained-music');
+    expect(result.audios?.[0]).toEqual({ id: '', audio_url: 'https://file.runapi.ai/retained-track', duration: 42 });
+    const { GenerateLyrics } = await import('../../src/resources/generate-lyrics');
+    const deleted = await new GenerateLyrics(http).get('deleted-lyrics');
+    expect(deleted).toEqual({ id: 'deleted-lyrics', status: 'completed', payload_retained: false });
   });
 });

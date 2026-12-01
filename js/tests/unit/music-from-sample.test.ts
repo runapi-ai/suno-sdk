@@ -13,7 +13,7 @@ describe('MusicFromSample', () => {
     vi.mocked(mockHttp.request).mockResolvedValueOnce(acceptance);
 
     const result = await new MusicFromSample(mockHttp).create({
-      model: 'suno-v5',
+      model: 'suno-v6',
       audio_url: 'https://cdn.runapi.ai/public/samples/source.mp3',
       prompt: 'Add a crisp handclap sample to the chorus',
       start_seconds: 5,
@@ -22,7 +22,7 @@ describe('MusicFromSample', () => {
 
     expect(mockHttp.request).toHaveBeenCalledWith('POST', '/api/v1/music_from_sample', {
       body: {
-        model: 'suno-v5',
+        model: 'suno-v6',
         audio_url: 'https://cdn.runapi.ai/public/samples/source.mp3',
         prompt: 'Add a crisp handclap sample to the chorus',
         start_seconds: 5,
@@ -57,7 +57,7 @@ describe('MusicFromSample', () => {
 
     const result = await new MusicFromSample(mockHttp).run(
       {
-        model: 'suno-v5',
+        model: 'suno-v6',
         audio_url: 'https://cdn.runapi.ai/public/samples/source.mp3',
         start_seconds: 5,
         end_seconds: 20,

@@ -6,7 +6,7 @@ RSpec.describe RunApi::Suno::Resources::AddInstrumental do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/add_instrumental" }
-  let(:valid_params) { {upload_url: "https://cdn.runapi.ai/public/samples/audio-9.mp3", title: "Song", negative_tags: "none", tags: "pop", model: "suno-v5"} }
+  let(:valid_params) { {upload_url: "https://cdn.runapi.ai/public/samples/audio-9.mp3", title: "Song", negative_tags: "none", tags: "pop", model: "suno-v6"} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do

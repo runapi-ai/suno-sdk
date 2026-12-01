@@ -18,6 +18,7 @@ import { BlendLyrics } from './resources/blend-lyrics';
 import { GetTimestampedLyrics } from './resources/get-timestamped-lyrics';
 import { ReplaceSection } from './resources/replace-section';
 import { CreateMashup } from './resources/create-mashup';
+import { TextToSpeech } from './resources/text-to-speech';
 import { TextToSound } from './resources/text-to-sound';
 import { GeneratePersona } from './resources/generate-persona';
 import { BoostStyle } from './resources/boost-style';
@@ -46,7 +47,7 @@ import { MusicFromSample } from './resources/music-from-sample';
  *
  * const result = await client.textToMusic.run({
  *   prompt: 'A chill lo-fi beat with soft vocals',
- *   model: 'suno-v4.5-plus',
+ *   model: 'suno-v6',
  * });
  * ```
  */
@@ -88,6 +89,7 @@ export class SunoClient extends BaseClient {
   public readonly createMashup: CreateMashup;
   /** Generates sound effects (not music) from a text description with optional looping and BPM control. */
   public readonly textToSound: TextToSound;
+  public readonly textToSpeech: TextToSpeech;
   /** Creates a reusable style or voice persona from a track's vocals. Synchronous (run only). */
   public readonly generatePersona: GeneratePersona;
   /** Generates style/genre tags from a text description for use in style fields. Synchronous (run only). */
@@ -137,6 +139,7 @@ export class SunoClient extends BaseClient {
     this.replaceSection = new ReplaceSection(this.http);
     this.createMashup = new CreateMashup(this.http);
     this.textToSound = new TextToSound(this.http);
+    this.textToSpeech = new TextToSpeech(this.http);
     this.generatePersona = new GeneratePersona(this.http);
     this.boostStyle = new BoostStyle(this.http);
     this.voiceToValidationPhrase = new VoiceToValidationPhrase(this.http);

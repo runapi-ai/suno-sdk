@@ -2,7 +2,7 @@
 //
 //	client, err := suno.NewClient(option.WithAPIKey("sk-your-api-key"))
 //	result, err := client.TextToMusic.Run(ctx, suno.TextToMusicParams{
-//	    SunoBaseParams: suno.SunoBaseParams{Model: suno.ModelV45Plus},
+//	    SunoBaseParams: suno.SunoBaseParams{Model: suno.ModelV6},
 //	    Prompt: "A chill lo-fi beat",
 //	})
 package suno
@@ -35,6 +35,7 @@ const (
 	getTimestampedLyricsPath       = "/api/v1/suno/get_timestamped_lyrics"
 	replaceSectionPath             = "/api/v1/suno/replace_section"
 	createMashupPath               = "/api/v1/suno/create_mashup"
+	textToSpeechPath               = "/api/v1/suno/text_to_speech"
 	textToSoundPath                = "/api/v1/suno/text_to_sound"
 	generatePersonaPath            = "/api/v1/suno/generate_persona"
 	boostStylePath                 = "/api/v1/suno/boost_style"
@@ -68,6 +69,7 @@ type Client struct {
 	ReplaceSection             *ReplaceSection
 	CreateMashup               *CreateMashup
 	TextToSound                *TextToSound
+	TextToSpeech               *TextToSpeech
 	GeneratePersona            *GeneratePersona
 	BoostStyle                 *BoostStyle
 	VoiceToValidationPhrase    *VoiceToValidationPhrase
@@ -125,6 +127,7 @@ func NewClientWithHTTP(httpClient core.HTTPClient) *Client {
 		ReplaceSection:             &ReplaceSection{http: httpClient},
 		CreateMashup:               &CreateMashup{http: httpClient},
 		TextToSound:                &TextToSound{http: httpClient},
+		TextToSpeech:               &TextToSpeech{http: httpClient},
 		GeneratePersona:            &GeneratePersona{http: httpClient},
 		BoostStyle:                 &BoostStyle{http: httpClient},
 		VoiceToValidationPhrase:    &VoiceToValidationPhrase{http: httpClient},
@@ -255,6 +258,9 @@ type CreateMashup struct{ http core.HTTPClient }
 
 // TextToSound generates sound effects (not music) from a text description with optional looping and BPM control.
 type TextToSound struct{ http core.HTTPClient }
+
+// TextToSpeech generates spoken audio from a description or an exact script.
+type TextToSpeech struct{ http core.HTTPClient }
 
 // GeneratePersona creates a reusable style or voice persona from an existing track's vocals. Synchronous (Run only).
 //
@@ -805,4 +811,19 @@ func (r *MusicFromSample) Run(ctx context.Context, params MusicFromSampleParams,
 	}, func(ctx context.Context, id string) (*MusicFromSampleResponse, error) {
 		return r.Get(ctx, id, opts...)
 	}, pollingOptions)
+}
+
+func (r *TextToSpeech) Create(ctx context.Context, params TextToSpeechParams, opts ...option.RequestOption) (*core.TaskCreateResponse, error) {
+	requestOptions, _ := option.ResolveRequestOptions(opts...)
+	return core.PostJSON[core.TaskCreateResponse](ctx, r.http, textToSpeechPath, core.CompactParams(params), requestOptions)
+}
+
+func (r *TextToSpeech) Get(ctx context.Context, id string, opts ...option.RequestOption) (*TextToSpeechResponse, error) {
+	requestOptions, _ := option.ResolveRequestOptions(opts...)
+	return core.GetJSON[TextToSpeechResponse](ctx, r.http, core.ResourcePath(textToSpeechPath, id), requestOptions)
+}
+
+func (r *TextToSpeech) Run(ctx context.Context, params TextToSpeechParams, opts ...option.RequestOption) (*TextToSpeechResponse, error) {
+	_, pollingOptions := option.ResolveRequestOptions(opts...)
+	return core.RunAsync(ctx, func(ctx context.Context) (*core.TaskCreateResponse, error) { return r.Create(ctx, params, opts...) }, func(ctx context.Context, id string) (*TextToSpeechResponse, error) { return r.Get(ctx, id, opts...) }, pollingOptions)
 }

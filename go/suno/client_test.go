@@ -3,6 +3,7 @@ package suno
 import (
 	"context"
 	"encoding/json"
+	"os"
 	"testing"
 
 	"github.com/runapi-ai/core-sdk/go/core"
@@ -32,7 +33,7 @@ func TestCreateMashupCreateWrapsPayload(t *testing.T) {
 	client := NewClientWithHTTP(httpClient)
 	_, err := client.CreateMashup.Create(context.Background(), CreateMashupParams{
 		UploadURLList: [2]string{"a", "b"},
-		Model:         ModelV45Plus,
+		Model:         ModelV6,
 		VocalMode:     VocalModeAutoLyrics,
 		Prompt:        "hi",
 		PersonaID:     "persona_123",
@@ -62,7 +63,7 @@ func TestTextToMusicCreateAcceptsCanonicalVoiceHandle(t *testing.T) {
 	httpClient := &stubHTTPClient{}
 	client := NewClientWithHTTP(httpClient)
 	_, err := client.TextToMusic.Create(context.Background(), TextToMusicParams{
-		SunoBaseParams: SunoBaseParams{Model: ModelV55},
+		SunoBaseParams: SunoBaseParams{Model: ModelV6},
 		VocalMode:      VocalModeExactLyrics,
 		Lyrics:         "[Verse] hello",
 		Style:          "acoustic pop",
@@ -86,7 +87,7 @@ func TestAddVocalsCreateUsesLyricsPayload(t *testing.T) {
 		Title:        "Song",
 		NegativeTags: "screaming",
 		Style:        "Pop",
-		Model:        ModelV5})
+		Model:        ModelV6})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -117,37 +118,37 @@ func TestAudioActionsCreateUsePublicRequestShapes(t *testing.T) {
 			path: "/api/v1/suno/stitch_audio",
 			call: func(client *Client) error {
 				_, err := client.StitchAudio.Create(context.Background(), StitchAudioParams{
-					Model: ModelV5, SourceTaskID: "task-source", AudioID: "audio-source"})
+					Model: ModelV6, SourceTaskID: "task-source", AudioID: "audio-source"})
 				return err
 			},
-			want: map[string]any{"model": string(ModelV5), "source_task_id": "task-source", "audio_id": "audio-source"}},
+			want: map[string]any{"model": string(ModelV6), "source_task_id": "task-source", "audio_id": "audio-source"}},
 		{
 			name: "remaster",
 			path: "/api/v1/suno/remaster_audio",
 			call: func(client *Client) error {
 				_, err := client.RemasterAudio.Create(context.Background(), RemasterAudioParams{
-					Model: ModelV5, SourceTaskID: "task-source", AudioID: "audio-source"})
+					Model: ModelV6, SourceTaskID: "task-source", AudioID: "audio-source"})
 				return err
 			},
-			want: map[string]any{"model": string(ModelV5), "source_task_id": "task-source", "audio_id": "audio-source"}},
+			want: map[string]any{"model": string(ModelV6), "source_task_id": "task-source", "audio_id": "audio-source"}},
 		{
 			name: "remaster with variation category",
 			path: "/api/v1/suno/remaster_audio",
 			call: func(client *Client) error {
 				_, err := client.RemasterAudio.Create(context.Background(), RemasterAudioParams{
-					Model: ModelV55, SourceTaskID: "task-source", AudioID: "audio-source", VariationCategory: "high"})
+					Model: ModelV6, SourceTaskID: "task-source", AudioID: "audio-source", VariationCategory: "high"})
 				return err
 			},
-			want: map[string]any{"model": string(ModelV55), "source_task_id": "task-source", "audio_id": "audio-source", "variation_category": "high"}},
+			want: map[string]any{"model": string(ModelV6), "source_task_id": "task-source", "audio_id": "audio-source", "variation_category": "high"}},
 		{
 			name: "samples",
 			path: "/api/v1/suno/add_samples",
 			call: func(client *Client) error {
 				_, err := client.AddSamples.Create(context.Background(), AddSamplesParams{
-					Model: ModelV5, AudioURL: "https://file.runapi.ai/source.mp3", Prompt: "Add a crisp handclap sample to the chorus", StartSeconds: 5, EndSeconds: 20})
+					Model: ModelV6, AudioURL: "https://file.runapi.ai/source.mp3", Prompt: "Add a crisp handclap sample to the chorus", StartSeconds: 5, EndSeconds: 20})
 				return err
 			},
-			want: map[string]any{"model": string(ModelV5), "audio_url": "https://file.runapi.ai/source.mp3", "prompt": "Add a crisp handclap sample to the chorus", "start_seconds": float64(5), "end_seconds": float64(20)}}}
+			want: map[string]any{"model": string(ModelV6), "audio_url": "https://file.runapi.ai/source.mp3", "prompt": "Add a crisp handclap sample to the chorus", "start_seconds": float64(5), "end_seconds": float64(20)}}}
 
 	for _, tt := range tests {
 		t.Run(tt.name, func(t *testing.T) {
@@ -178,7 +179,7 @@ func TestInspireMusicCreateUsesCallerAudioURLs(t *testing.T) {
 		"https://file.runapi.ai/inspiration-one.mp3",
 		"https://file.runapi.ai/inspiration-two.mp3"}
 	_, err := client.InspireMusic.Create(context.Background(), InspireMusicParams{
-		Model: ModelV5, AudioURLs: audioURLs})
+		Model: ModelV6, AudioURLs: audioURLs})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -310,7 +311,7 @@ func TestReplaceSectionCreateSupportsUploadedAudioSource(t *testing.T) {
 	client := NewClientWithHTTP(httpClient)
 	_, err := client.ReplaceSection.Create(context.Background(), ReplaceSectionParams{
 		UploadURL:       "https://cdn.runapi.ai/public/samples/music.mp3",
-		Model:           ModelV55,
+		Model:           ModelV6,
 		Lyrics:          "[Verse] replacement",
 		FullLyrics:      "[Verse] replacement\n[Chorus] return",
 		Tags:            "Rock",
@@ -324,7 +325,7 @@ func TestReplaceSectionCreateSupportsUploadedAudioSource(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected flat body map, got %T", httpClient.body)
 	}
-	if body["upload_url"] != "https://cdn.runapi.ai/public/samples/music.mp3" || body["model"] != string(ModelV55) {
+	if body["upload_url"] != "https://cdn.runapi.ai/public/samples/music.mp3" || body["model"] != string(ModelV6) {
 		t.Fatalf("expected uploaded audio payload, got %#v", body)
 	}
 	if _, ok := body["task_id"]; ok {
@@ -590,10 +591,82 @@ func TestCanonicalAudioOperationsUseResourcePaths(t *testing.T) {
 	}
 
 	if _, err := client.MusicFromSample.Create(context.Background(), MusicFromSampleParams{
-		Model: ModelV45Plus, AudioURL: "https://files.example.test/sample.mp3", StartSeconds: 0, EndSeconds: 10}); err != nil {
+		Model: ModelV6, AudioURL: "https://files.example.test/sample.mp3", StartSeconds: 0, EndSeconds: 10}); err != nil {
 		t.Fatal(err)
 	}
 	if httpClient.path != "/api/v1/music_from_sample" {
 		t.Fatalf("unexpected music-from-sample path: %s", httpClient.path)
+	}
+}
+
+func TestRawLogRetentionDecode(t *testing.T) {
+	music, err := os.ReadFile("../../../../testdata/raw-log-retention-music.json")
+	if os.IsNotExist(err) {
+		t.Skip("monorepo testdata fixtures are not bundled in standalone package")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	var result TextToMusicResponse
+	if err := json.Unmarshal(music, &result); err != nil {
+		t.Fatal(err)
+	}
+	if len(result.Audios) != 1 || result.Audios[0].ID != "" || result.Audios[0].AudioURL != "https://file.runapi.ai/retained-track" || result.Audios[0].Lyrics != "" {
+		t.Fatalf("unexpected retained result: %#v", result)
+	}
+	lyrics, err := os.ReadFile("../../../../testdata/raw-log-retention-lyrics.json")
+	if os.IsNotExist(err) {
+		t.Skip("monorepo testdata fixtures are not bundled in standalone package")
+	}
+	if err != nil {
+		t.Fatal(err)
+	}
+	var deleted GenerateLyricsResponse
+	if err := json.Unmarshal(lyrics, &deleted); err != nil {
+		t.Fatal(err)
+	}
+	if deleted.ID != "deleted-lyrics" || len(deleted.Lyrics) != 0 {
+		t.Fatalf("unexpected deleted lyrics: %#v", deleted)
+	}
+}
+
+func TestTextToSpeechCreateAndGet(t *testing.T) {
+	httpClient := &stubHTTPClient{}
+	client := NewClientWithHTTP(httpClient)
+	simpleMode := false
+	created, err := client.TextToSpeech.Create(context.Background(), TextToSpeechParams{Model: "suno-speech", CustomMode: &simpleMode, Prompt: "A welcome message"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if created.ID != "task_123" || httpClient.method != "POST" || httpClient.path != "/api/v1/suno/text_to_speech" {
+		t.Fatalf("unexpected creation: %#v %s %s", created, httpClient.method, httpClient.path)
+	}
+	body := httpClient.body.(map[string]any)
+	if body["custom_mode"] != false || body["prompt"] != "A welcome message" {
+		t.Fatalf("unexpected body: %#v", body)
+	}
+	httpClient.response = json.RawMessage(`{"id":"task_123","status":"completed","audios":[{"id":"audio-1","audio_url":"https://file.runapi.ai/speech.mp3","duration":2.5}]}`)
+	result, err := client.TextToSpeech.Get(context.Background(), "task_123")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if httpClient.method != "GET" || httpClient.path != "/api/v1/suno/text_to_speech/task_123" {
+		t.Fatalf("unexpected query: %s %s", httpClient.method, httpClient.path)
+	}
+	if len(result.Audios) != 1 || result.Audios[0].AudioURL != "https://file.runapi.ai/speech.mp3" || result.Audios[0].Duration != 2.5 {
+		t.Fatalf("unexpected speech: %#v", result.Audios)
+	}
+}
+
+func TestTextToSpeechDoesNotDefaultCustomMode(t *testing.T) {
+	httpClient := &stubHTTPClient{}
+	client := NewClientWithHTTP(httpClient)
+	_, err := client.TextToSpeech.Create(context.Background(), TextToSpeechParams{Model: "suno-speech", Prompt: "A welcome message"})
+	if err != nil {
+		t.Fatal(err)
+	}
+	body := httpClient.body.(map[string]any)
+	if _, exists := body["custom_mode"]; exists {
+		t.Fatalf("omitted mode acquired a default: %#v", body)
 	}
 }

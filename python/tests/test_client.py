@@ -126,13 +126,13 @@ def test_create_posts_compacted_body():
     fake = FakeHttp({"id": "t1", "status": "pending"})
     client = SunoClient(api_key="k", http_client=fake)
     result = client.text_to_music.create(
-        model="suno-v4.5-plus", vocal_mode="auto_lyrics", prompt="hello", title=None
+        model="suno-v6", vocal_mode="auto_lyrics", prompt="hello", title=None
     )
     assert fake.calls == [
         (
             "post",
             "/api/v1/suno/text_to_music",
-            {"model": "suno-v4.5-plus", "vocal_mode": "auto_lyrics", "prompt": "hello"},
+            {"model": "suno-v6", "vocal_mode": "auto_lyrics", "prompt": "hello"},
         )]
     assert isinstance(result, TextToMusicResponse)
 
@@ -141,7 +141,7 @@ def test_create_accepts_canonical_voice_handle():
     fake = FakeHttp({"id": "voice_task", "status": "pending"})
     client = SunoClient(api_key="k", http_client=fake)
     client.text_to_music.create(
-        model="suno-v5.5", vocal_mode="exact_lyrics", lyrics="[Verse] hello",
+        model="suno-v6", vocal_mode="exact_lyrics", lyrics="[Verse] hello",
         style="acoustic pop", title="Hello", voice_id="res_voice_handle",
     )
     assert fake.calls[0][2]["voice_id"] == "res_voice_handle"
@@ -168,23 +168,23 @@ def test_audio_actions_post_public_request_shapes():
     fake = FakeHttp()
     client = SunoClient(api_key="k", http_client=fake)
 
-    client.stitch_audio.create(model="suno-v5", source_task_id="source", audio_id="audio")
-    client.remaster_audio.create(model="suno-v5", source_task_id="source", audio_id="audio")
+    client.stitch_audio.create(model="suno-v6", source_task_id="source", audio_id="audio")
+    client.remaster_audio.create(model="suno-v6", source_task_id="source", audio_id="audio")
     client.add_samples.create(
-        model="suno-v5", audio_url="https://file.runapi.ai/source.mp3", prompt="Add a crisp handclap sample to the chorus", start_seconds=5, end_seconds=20
+        model="suno-v6", audio_url="https://file.runapi.ai/source.mp3", prompt="Add a crisp handclap sample to the chorus", start_seconds=5, end_seconds=20
     )
     client.inspire_music.create(
-        model="suno-v5",
+        model="suno-v6",
         audio_urls=["https://file.runapi.ai/inspiration-one.mp3", "https://file.runapi.ai/inspiration-two.mp3"],
     )
 
     assert fake.calls == [
-        ("post", "/api/v1/suno/stitch_audio", {"model": "suno-v5", "source_task_id": "source", "audio_id": "audio"}),
-        ("post", "/api/v1/suno/remaster_audio", {"model": "suno-v5", "source_task_id": "source", "audio_id": "audio"}),
+        ("post", "/api/v1/suno/stitch_audio", {"model": "suno-v6", "source_task_id": "source", "audio_id": "audio"}),
+        ("post", "/api/v1/suno/remaster_audio", {"model": "suno-v6", "source_task_id": "source", "audio_id": "audio"}),
         ("post", "/api/v1/suno/add_samples", {
-            "model": "suno-v5", "audio_url": "https://file.runapi.ai/source.mp3", "prompt": "Add a crisp handclap sample to the chorus", "start_seconds": 5, "end_seconds": 20}),
+            "model": "suno-v6", "audio_url": "https://file.runapi.ai/source.mp3", "prompt": "Add a crisp handclap sample to the chorus", "start_seconds": 5, "end_seconds": 20}),
         ("post", "/api/v1/suno/inspire_music", {
-            "model": "suno-v5",
+            "model": "suno-v6",
             "audio_urls": ["https://file.runapi.ai/inspiration-one.mp3", "https://file.runapi.ai/inspiration-two.mp3"]})]
 
 
@@ -198,7 +198,7 @@ def test_run_narrows_completed_type():
     )
     client = SunoClient(api_key="k", http_client=fake)
     result = client.text_to_music.run(
-        model="suno-v4.5-plus", vocal_mode="auto_lyrics", prompt="a calm tune"
+        model="suno-v6", vocal_mode="auto_lyrics", prompt="a calm tune"
     )
     assert isinstance(result, CompletedTextToMusicResponse)
     assert result.audios[0].audio_url == "https://x/y.mp3"
@@ -211,7 +211,7 @@ def test_extend_music_run_narrows_completed():
     )
     client = SunoClient(api_key="k", http_client=fake)
     result = client.extend_music.run(
-        task_id="src", parameter_mode="source", model="suno-v4.5-plus"
+        task_id="src", parameter_mode="source", model="suno-v6"
     )
     from runapi.suno.types import CompletedExtendMusicResponse
 
@@ -296,7 +296,7 @@ def test_replace_section_upload_source_posts_body():
     client = SunoClient(api_key="k", http_client=fake)
     client.replace_section.create(
         upload_url="https://cdn.runapi.ai/public/samples/music.mp3",
-        model="suno-v5.5",
+        model="suno-v6",
         lyrics="x",
         full_lyrics="[Verse] x",
         tags="y",
@@ -310,7 +310,7 @@ def test_replace_section_upload_source_posts_body():
             "/api/v1/suno/replace_section",
             {
                 "upload_url": "https://cdn.runapi.ai/public/samples/music.mp3",
-                "model": "suno-v5.5",
+                "model": "suno-v6",
                 "lyrics": "x",
                 "full_lyrics": "[Verse] x",
                 "tags": "y",
@@ -591,7 +591,7 @@ def test_music_from_sample_create_posts_compacted_body():
     client = SunoClient(api_key="k", http_client=fake)
 
     result = client.music_from_sample.create(
-        model="suno-v5",
+        model="suno-v6",
         audio_url="https://cdn.runapi.ai/sample.mp3",
         start_seconds=12,
         end_seconds=32,
@@ -603,7 +603,7 @@ def test_music_from_sample_create_posts_compacted_body():
             "post",
             "/api/v1/music_from_sample",
             {
-                "model": "suno-v5",
+                "model": "suno-v6",
                 "audio_url": "https://cdn.runapi.ai/sample.mp3",
                 "start_seconds": 12,
                 "end_seconds": 32},
@@ -623,7 +623,7 @@ def test_music_from_sample_run_narrows_completed_response():
     client = SunoClient(api_key="k", http_client=fake)
 
     result = client.music_from_sample.run(
-        model="suno-v5", audio_url="https://cdn.runapi.ai/sample.mp3", start_seconds=12, end_seconds=32
+        model="suno-v6", audio_url="https://cdn.runapi.ai/sample.mp3", start_seconds=12, end_seconds=32
     )
 
     assert fake.calls == [
@@ -631,7 +631,7 @@ def test_music_from_sample_run_narrows_completed_response():
             "post",
             "/api/v1/music_from_sample",
             {
-                "model": "suno-v5",
+                "model": "suno-v6",
                 "audio_url": "https://cdn.runapi.ai/sample.mp3",
                 "start_seconds": 12,
                 "end_seconds": 32},
@@ -639,3 +639,51 @@ def test_music_from_sample_run_narrows_completed_response():
         ("get", "/api/v1/music_from_sample/sample_1", None)]
     assert isinstance(result, CompletedMusicFromSampleResponse)
     assert result.audios[0].audio_url == "https://file.runapi.ai/sample.mp3"
+
+
+def test_raw_log_retention_responses():
+    import json
+    from pathlib import Path
+    fixtures = Path(__file__).resolve().parents[4] / "testdata"
+    music_path = fixtures / "raw-log-retention-music.json"
+    lyrics_path = fixtures / "raw-log-retention-lyrics.json"
+    if not music_path.is_file() or not lyrics_path.is_file():
+        pytest.skip("Monorepo testdata fixtures are not bundled in standalone package.")
+    music = json.loads(music_path.read_text())
+    lyrics = json.loads(lyrics_path.read_text())
+    client = SunoClient(api_key="k", http_client=FakeHttp(music, lyrics))
+    result = client.text_to_music.get("retained-music")
+    assert result.audios[0].id == ""
+    assert result.audios[0].audio_url == "https://file.runapi.ai/retained-track"
+    assert result.audios[0].lyrics is None
+    deleted = client.generate_lyrics.get("deleted-lyrics")
+    assert deleted.id == "deleted-lyrics"
+    assert deleted.to_dict()["payload_retained"] is False
+
+
+def test_text_to_speech_create_and_get():
+    http = FakeHttp(
+        {"id": "speech-1", "status": "processing"},
+        {"id": "speech-1", "status": "completed", "audios": [{"id": "audio-1", "audio_url": "https://file.runapi.ai/speech.mp3", "duration": 2.5}]},
+    )
+    client = SunoClient(api_key="k", http_client=http)
+    created = client.text_to_speech.create(model="suno-speech", custom_mode=False, prompt="A welcome message")
+    result = client.text_to_speech.get(created.id)
+    assert http.calls == [
+        ("post", "/api/v1/suno/text_to_speech", {"model": "suno-speech", "custom_mode": False, "prompt": "A welcome message"}),
+        ("get", "/api/v1/suno/text_to_speech/speech-1", None),
+    ]
+    assert result.audios[0].id == "audio-1"
+    assert result.audios[0].audio_url == "https://file.runapi.ai/speech.mp3"
+    assert result.audios[0].duration == 2.5
+
+
+def test_text_to_speech_advanced_run():
+    http = FakeHttp(
+        {"id": "speech-1", "status": "processing"},
+        {"id": "speech-1", "status": "completed", "audios": [{"id": "audio-1", "audio_url": "https://file.runapi.ai/speech.mp3", "duration": 2.5}]},
+    )
+    client = SunoClient(api_key="k", http_client=http)
+    result = client.text_to_speech.run(model="suno-speech", custom_mode=True, script="Hello.", variety=0, background_music=False)
+    assert http.calls[0] == ("post", "/api/v1/suno/text_to_speech", {"model": "suno-speech", "custom_mode": True, "script": "Hello.", "variety": 0, "background_music": False})
+    assert result.audios[0].duration == 2.5

@@ -3,7 +3,7 @@ import { compactParams } from '@runapi.ai/core';
 import { pollUntilComplete } from '@runapi.ai/core/internal';
 import type { TextToMusicResponse, TaskCreateResponse } from '../types';
 const ENDPOINT = '/api/v1/suno/add_samples';
-export interface AddSamplesParams { model: string; audio_url: string; prompt?: string; start_seconds: number; end_seconds: number; callback_url?: string }
+export interface AddSamplesParams { model: string; audio_url: string; prompt?: string; start_seconds?: number; end_seconds: number; callback_url?: string }
 /**
  * Creates new music guided by a sample of an uploaded audio file.
  * @deprecated Use {@link MusicFromSample}, the canonical way to sample an uploaded audio file.

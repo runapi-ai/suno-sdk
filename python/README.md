@@ -19,7 +19,7 @@ client = SunoClient()  # reads RUNAPI_API_KEY, or pass api_key="sk-..."
 
 # Generate music and poll until completion.
 result = client.text_to_music.run(
-    model="suno-v4.5-plus",
+    model="suno-v6",
     vocal_mode="auto_lyrics",
     prompt="A chill lo-fi beat with soft vocals",
 )
@@ -40,7 +40,7 @@ Use `create` to submit a task and return quickly, `get` to fetch the latest task
 
 ```python
 task = client.text_to_music.create(
-    model="suno-v4.5-plus",
+    model="suno-v6",
     vocal_mode="instrumental",
     style="ambient piano",
     title="Quiet Morning",
@@ -61,7 +61,7 @@ Pass parameters as keyword arguments and catch the `runapi.suno` error classes w
 - Model page: https://runapi.ai/models/suno
 - SDK docs: https://runapi.ai/docs/resources/sdks
 - Product docs: https://runapi.ai/docs/api/suno/text-to-music
-- Pricing and rate limits: https://runapi.ai/models/suno/v4
+- Pricing and rate limits: https://runapi.ai/models/suno/v6
 - Provider comparison: https://runapi.ai/providers/suno
 - Full catalog: https://runapi.ai/models
 - Repository: https://github.com/runapi-ai/suno-sdk

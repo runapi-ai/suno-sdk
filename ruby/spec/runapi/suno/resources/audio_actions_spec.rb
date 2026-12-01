@@ -6,13 +6,13 @@ RSpec.describe "Suno audio action resources" do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
 
   it "posts the public stitch, remaster, sample, and inspiration request shapes" do
-    owned = {model: "suno-v5", source_task_id: "source", audio_id: "audio"}
+    owned = {model: "suno-v6", source_task_id: "source", audio_id: "audio"}
     samples = {
-      model: "suno-v5", audio_url: "https://file.runapi.ai/source.mp3",
+      model: "suno-v6", audio_url: "https://file.runapi.ai/source.mp3",
       prompt: "Add a crisp handclap sample to the chorus", start_seconds: 5, end_seconds: 20
     }
     inspiration = {
-      model: "suno-v5",
+      model: "suno-v6",
       audio_urls: [
         "https://file.runapi.ai/inspiration-one.mp3",
         "https://file.runapi.ai/inspiration-two.mp3"

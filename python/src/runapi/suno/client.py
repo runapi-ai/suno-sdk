@@ -30,6 +30,7 @@ from .resources.replace_section import ReplaceSection
 from .resources.separate_audio_stems import SeparateAudioStems
 from .resources.text_to_music import TextToMusic
 from .resources.text_to_sound import TextToSound
+from .resources.text_to_speech import TextToSpeech
 from .resources.visualize_music import VisualizeMusic
 from .resources.voice_to_validation_phrase import VoiceToValidationPhrase
 from .resources.personas import Personas
@@ -49,7 +50,7 @@ class SunoClient(ProviderClient):
         client = SunoClient(api_key="sk-...")
         result = client.text_to_music.run(
             prompt="A chill lo-fi beat with soft vocals",
-            model="suno-v4.5-plus",
+            model="suno-v6",
             vocal_mode="auto_lyrics",
         )
     """
@@ -78,6 +79,7 @@ class SunoClient(ProviderClient):
         self.replace_section = ReplaceSection(http)
         self.create_mashup = CreateMashup(http)
         self.text_to_sound = TextToSound(http)
+        self.text_to_speech = TextToSpeech(http)
         self.voice_to_validation_phrase = VoiceToValidationPhrase(http)
         self.regenerate_validation_phrase = RegenerateValidationPhrase(http)
         self.generate_voice = GenerateVoice(http)

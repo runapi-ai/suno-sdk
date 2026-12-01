@@ -13,8 +13,7 @@ type RemasterAudioParams struct {
 	SourceTaskID string    `json:"source_task_id"`
 	AudioID      string    `json:"audio_id"`
 	// VariationCategory controls how far the remaster may drift from the
-	// original: "subtle", "normal", or "high". Applies to suno-v5 and
-	// suno-v5.5 targets; defaults to normal.
+	// original: "subtle", "normal", or "high". Defaults to normal.
 	VariationCategory string `json:"variation_category,omitempty"`
 	CallbackURL       string `json:"callback_url,omitempty"`
 }
@@ -72,18 +71,12 @@ type ValidationPhraseLanguage string
 type SingerSkillLevel string
 
 const (
-	// ModelV55 is the latest generation with the highest music quality and style range.
-	ModelV55 SunoModel = "suno-v5.5"
-	// ModelV5 offers near-V5.5 quality with faster generation.
-	ModelV5 SunoModel = "suno-v5"
-	// ModelV45Plus is V4.5 with extended style support.
-	ModelV45Plus SunoModel = "suno-v4.5-plus"
-	// ModelV45All is the broadest V4.5 variant covering all styles.
-	ModelV45All SunoModel = "suno-v4.5-all"
-	// ModelV45 is the base V4.5 model.
-	ModelV45 SunoModel = "suno-v4.5"
-	// ModelV4 is the earliest available generation.
-	ModelV4 SunoModel = "suno-v4"
+	// ModelV6 is the flagship Suno V6 model with the full feature set.
+	ModelV6 SunoModel = "suno-v6"
+	// ModelV6Mini is the lightweight, fast Suno V6 variant.
+	ModelV6Mini SunoModel = "suno-v6-mini"
+	// ModelV6Wild is the exploratory Suno V6 variant for bolder arrangements.
+	ModelV6Wild SunoModel = "suno-v6-wild"
 
 	GenderMale   VocalGender = "male"
 	GenderFemale VocalGender = "female"
@@ -145,7 +138,7 @@ type TextToMusicParams struct {
 	NegativeTags    string      `json:"negative_tags,omitempty" help:"optional; styles to avoid"`
 	PersonaID       string      `json:"persona_id,omitempty" help:"optional; persona ID"`
 	PersonaType     PersonaType `json:"persona_type,omitempty" help:"optional; persona type"`
-	VoiceID         string      `json:"voice_id,omitempty" help:"optional; RunAPI Voice handle (suno-v5.5)"`
+	VoiceID         string      `json:"voice_id,omitempty" help:"optional; RunAPI Voice handle (suno-v6)"`
 	DurationSeconds *int        `json:"duration_seconds,omitempty" help:"optional; duration in seconds"`
 	ContinueAt      *float64    `json:"continue_at,omitempty" help:"optional; timestamp in seconds to continue from"`
 	Endpoint        string      `json:"endpoint,omitempty" help:"optional; API endpoint override"`
@@ -384,7 +377,7 @@ type CreateMashupParams struct {
 
 // AsyncTaskResponse carries the task ID, lifecycle status, generation stage, and error for Suno async operations.
 type AsyncTaskResponse struct {
-	Usage *core.TaskUsage `json:"usage,omitempty"`
+	Usage           *core.TaskUsage `json:"usage,omitempty"`
 	ID              string          `json:"id"`
 	Status          TaskStatus      `json:"status"`
 	GenerationStage GenerationStage `json:"generation_stage,omitempty"`
@@ -683,7 +676,7 @@ type MusicFromSampleParams struct {
 	Model        SunoModel `json:"model" help:"required; model slug"`
 	AudioURL     string    `json:"audio_url" help:"required; URL of the audio file to sample"`
 	Prompt       string    `json:"prompt,omitempty" help:"optional; description of the sample to add"`
-	StartSeconds float64   `json:"start_seconds" help:"required; start of the sample range in seconds"`
+	StartSeconds float64   `json:"start_seconds" help:"optional; start of the sample range in seconds; defaults to 0"`
 	EndSeconds   float64   `json:"end_seconds" help:"required; end of the sample range in seconds; must exceed start_seconds"`
 	CallbackURL  string    `json:"callback_url,omitempty" help:"optional; webhook URL for async notifications"`
 }
@@ -757,6 +750,25 @@ type MusicVisualizationResponse struct {
 
 // MusicFromSampleResponse is the completed result of a music-from-sample task.
 type MusicFromSampleResponse struct {
+	AsyncTaskResponse
+	Audios []Audio `json:"audios,omitempty"`
+}
+
+// TextToSpeechParams generates spoken audio from a description or an exact script.
+type TextToSpeechParams struct {
+	Model           string `json:"model" help:"required; model slug"`
+	CustomMode      *bool  `json:"custom_mode,omitempty" help:"required; false for a description, true for an exact script"`
+	Prompt          string `json:"prompt,omitempty" help:"description in simple mode"`
+	Script          string `json:"script,omitempty" help:"exact spoken text in advanced mode"`
+	Tone            string `json:"tone,omitempty" help:"optional; advanced-mode tone and style"`
+	Variety         *int   `json:"variety,omitempty" help:"optional; advanced-mode variety"`
+	VocalGender     string `json:"vocal_gender,omitempty" help:"optional; advanced-mode vocal gender"`
+	BackgroundMusic *bool  `json:"background_music,omitempty" help:"optional; advanced-mode background music"`
+	CallbackURL     string `json:"callback_url,omitempty" help:"optional; webhook URL"`
+}
+
+// TextToSpeechResponse contains the generated speech tracks.
+type TextToSpeechResponse struct {
 	AsyncTaskResponse
 	Audios []Audio `json:"audios,omitempty"`
 }

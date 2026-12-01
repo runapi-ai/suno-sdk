@@ -7,7 +7,7 @@
 </h3>
 
 <p align="center">
-  Suno API SDKs for JavaScript, Python, Ruby, Go, Java, and PHP on RunAPI, covering text-to-music, lyric generation and blending, cover audio, music extension, stem separation, voice validation phrase, custom voice, and related audio workflows.
+  Suno API SDKs for JavaScript, Python, Ruby, Go, Java, and PHP on RunAPI, covering text-to-music, spoken audio from descriptions or exact scripts, lyric generation and blending, cover audio, music extension, stem separation, voice validation phrase, custom voice, and related audio workflows.
 </p>
 
 <div align="center">
@@ -22,7 +22,7 @@
 </div>
 <br/>
 
-The Suno API SDK packages JavaScript, Python, Ruby, Go, Java, and PHP clients for Suno on RunAPI. Use it for text-to-music, lyric generation and blending, cover audio, music extension, stem separation, voice validation phrase, custom voice, and related audio workflows when your app needs typed request builders, predictable task polling, file upload helpers, account helpers, and consistent RunAPI errors.
+The Suno API SDK packages JavaScript, Python, Ruby, Go, Java, and PHP clients for Suno on RunAPI. Use it for text-to-music, spoken audio from descriptions or exact scripts, lyric generation and blending, cover audio, music extension, stem separation, voice validation phrase, custom voice, and related audio workflows when your app needs typed request builders, predictable task polling, file upload helpers, account helpers, and consistent RunAPI errors.
 
 Suno is listed in the RunAPI model catalog at https://runapi.ai/models/suno. Variant pages below carry pricing, rate-limit, and commercial-usage details. The public `suno-sdk` repository groups the non-PHP language packages, examples, CI, and release tags for this model. The PHP package is released from a split Composer repository.
 
@@ -39,7 +39,7 @@ Gradle:
 
 ```kotlin
 dependencies {
-  implementation("ai.runapi:runapi-suno:0.5.0")
+  implementation("ai.runapi:runapi-suno:0.6.0")
 }
 ```
 
@@ -49,7 +49,7 @@ Maven:
 <dependency>
   <groupId>ai.runapi</groupId>
   <artifactId>runapi-suno</artifactId>
-  <version>0.5.0</version>
+  <version>0.6.0</version>
 </dependency>
 ```
 
@@ -88,7 +88,7 @@ SunoClient client = SunoClient.builder()
 
 CompletedTextToMusicResponse result = client.textToMusic().run(
     TextToMusicParams.builder()
-        .model(TextToMusicModel.SUNO_V5)
+        .model(TextToMusicModel.SUNO_V6)
         .vocalMode("auto_lyrics")
         .prompt("A chill lo-fi beat with soft vocals")
         .durationSeconds(5)
@@ -140,14 +140,13 @@ console.log(pair?.extracted_audio.audio_url, pair?.remaining_audio.audio_url);
 ## Pricing and variants
 
 Use the most specific Suno variant page for pricing, rate limits, and commercial usage:
-- [v4](https://runapi.ai/models/suno/v4)
-- [v4.5](https://runapi.ai/models/suno/v4.5)
-- [v4.5 all](https://runapi.ai/models/suno/v4.5-all)
-- [v4.5 plus](https://runapi.ai/models/suno/v4.5-plus)
-- [v5](https://runapi.ai/models/suno/v5)
-- [v5.5](https://runapi.ai/models/suno/v5.5)
+- [v6](https://runapi.ai/models/suno/v6)
+- [v6 mini](https://runapi.ai/models/suno/v6-mini)
+- [v6 wild](https://runapi.ai/models/suno/v6-wild)
+- [Speech](https://runapi.ai/models/suno/speech)
 
-Default pricing link for the Suno SDK: https://runapi.ai/models/suno/v4
+
+Default pricing link for the Suno SDK: https://runapi.ai/models/suno/v6
 
 ## File storage
 
@@ -161,7 +160,7 @@ Install the model package for your language: `@runapi.ai/suno` on npm, `runapi-s
 
 ### Where should public links point?
 
-Primary Suno links point to https://runapi.ai/models/suno. Pricing and usage-policy links point to variant pages such as https://runapi.ai/models/suno/v4. Provider comparisons point to https://runapi.ai/providers/suno, and broad browsing points to https://runapi.ai/models.
+Primary Suno links point to https://runapi.ai/models/suno. Pricing and usage-policy links point to variant pages such as https://runapi.ai/models/suno/v6. Provider comparisons point to https://runapi.ai/providers/suno, and broad browsing points to https://runapi.ai/models.
 
 ## License
 

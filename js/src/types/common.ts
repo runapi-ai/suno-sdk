@@ -1,9 +1,9 @@
 import type { AsyncTaskStatus } from '@runapi.ai/core';
 
-/** Suno music generation engine version. V5.5 has highest quality; V4 is the earliest available. */
-export type SunoModel = 'suno-v5.5' | 'suno-v5' | 'suno-v4.5-plus' | 'suno-v4.5-all' | 'suno-v4.5' | 'suno-v4';
+/** Suno music generation engine version (V6 family). */
+export type SunoModel = 'suno-v6' | 'suno-v6-mini' | 'suno-v6-wild';
 /** Model versions that support sound effect generation (subset of SunoModel). */
-export type SoundModel = 'suno-v5' | 'suno-v5.5';
+export type SoundModel = 'suno-v6';
 /** Language for the voice-cloning validation phrase the user must read back. */
 export type ValidationPhraseLanguage = 'en' | 'zh' | 'es' | 'fr' | 'pt' | 'de' | 'ja' | 'ko' | 'hi' | 'ru';
 /** Musical key for sound effect generation (major and minor keys). */

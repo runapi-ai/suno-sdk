@@ -23,7 +23,7 @@ describe('AddVocals', () => {
       title: 'Song',
       negative_tags: 'screaming',
       style: 'Pop',
-      model: 'suno-v5',
+      model: 'suno-v6',
     });
 
     expect(mockHttp.request).toHaveBeenCalledWith(
@@ -36,7 +36,7 @@ describe('AddVocals', () => {
           title: 'Song',
           negative_tags: 'screaming',
           style: 'Pop',
-          model: 'suno-v5',
+          model: 'suno-v6',
         },
       }
     );

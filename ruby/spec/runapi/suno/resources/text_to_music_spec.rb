@@ -6,7 +6,7 @@ RSpec.describe RunApi::Suno::Resources::TextToMusic do
   let(:http) { instance_double(RunApi::Core::HttpClient) }
   let(:resource) { described_class.new(http) }
   let(:endpoint) { "/api/v1/suno/text_to_music" }
-  let(:valid_params) { {vocal_mode: "auto_lyrics", prompt: "a song", model: "suno-v4.5-plus"} }
+  let(:valid_params) { {vocal_mode: "auto_lyrics", prompt: "a song", model: "suno-v6"} }
 
   describe "#create" do
     it "POSTs to the correct endpoint" do
@@ -20,7 +20,7 @@ RSpec.describe RunApi::Suno::Resources::TextToMusic do
     end
 
     it "POSTs exact lyrics params" do
-      params = {vocal_mode: "exact_lyrics", lyrics: "[Verse] a song", style: "pop", title: "Song", model: "suno-v4.5-plus"}
+      params = {vocal_mode: "exact_lyrics", lyrics: "[Verse] a song", style: "pop", title: "Song", model: "suno-v6"}
       expect(http).to receive(:request).with(:post, endpoint, body: params)
         .and_return("id" => "task-2", "status" => "processing")
 
@@ -29,7 +29,7 @@ RSpec.describe RunApi::Suno::Resources::TextToMusic do
     end
 
     it "POSTs a canonical Voice handle" do
-      params = {vocal_mode: "exact_lyrics", lyrics: "[Verse] a song", style: "pop", title: "Song", model: "suno-v5.5", voice_id: "res_voice_handle"}
+      params = {vocal_mode: "exact_lyrics", lyrics: "[Verse] a song", style: "pop", title: "Song", model: "suno-v6", voice_id: "res_voice_handle"}
       expect(http).to receive(:request).with(:post, endpoint, body: params)
         .and_return("id" => "task-voice", "status" => "processing")
 

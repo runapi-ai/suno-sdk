@@ -35,7 +35,7 @@ Use Ruby keyword arguments and the `RunApi::Suno` error classes when building mu
 - Model page: https://runapi.ai/models/suno
 - SDK docs: https://runapi.ai/docs/resources/sdks
 - Product docs: https://runapi.ai/docs/api/suno/text-to-music
-- Pricing and rate limits: https://runapi.ai/models/suno/v4
+- Pricing and rate limits: https://runapi.ai/models/suno/v6
 - Provider comparison: https://runapi.ai/providers/suno
 - Full catalog: https://runapi.ai/models
 - Repository: https://github.com/runapi-ai/suno-sdk

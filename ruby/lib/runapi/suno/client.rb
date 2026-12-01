@@ -9,7 +9,7 @@ module RunApi
     #   client = RunApi::Suno::Client.new(api_key: "sk-your-api-key")
     #   result = client.text_to_music.run(
     #     prompt: "A chill lo-fi beat with soft vocals",
-    #     model: "suno-v4.5-plus"
+    #     model: "suno-v6"
     #   )
     class Client < RunApi::Core::Client
       # @return [Resources::TextToMusic] generates songs from a text prompt with configurable vocal mode, style, and persona
@@ -45,6 +45,8 @@ module RunApi
       attr_reader :create_mashup
       # @return [Resources::TextToSound] generates sound effects from a text description
       attr_reader :text_to_sound
+      # @return [Resources::TextToSpeech] generates spoken audio
+      attr_reader :text_to_speech
       # @return [Resources::VoiceToValidationPhrase] step 1 of voice cloning: extracts a validation phrase
       attr_reader :voice_to_validation_phrase
       # @return [Resources::RegenerateValidationPhrase] step 2 (optional) of voice cloning: requests a new phrase
@@ -95,6 +97,7 @@ module RunApi
         @replace_section = Resources::ReplaceSection.new(http)
         @create_mashup = Resources::CreateMashup.new(http)
         @text_to_sound = Resources::TextToSound.new(http)
+        @text_to_speech = Resources::TextToSpeech.new(http)
         @voice_to_validation_phrase = Resources::VoiceToValidationPhrase.new(http)
         @regenerate_validation_phrase = Resources::RegenerateValidationPhrase.new(http)
         @generate_voice = Resources::GenerateVoice.new(http)

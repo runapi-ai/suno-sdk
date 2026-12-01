@@ -4,10 +4,10 @@ module RunApi
   module Suno
     # Suno type definitions, response models, and enum constants.
     module Types
-      # Suno music generation engine versions. V5.5 has highest quality; V4 is the earliest available.
-      MODELS = %w[suno-v6 suno-v6-wild suno-v6-mini suno-v5.5 suno-v5 suno-v4.5-plus suno-v4.5-all suno-v4.5 suno-v4].freeze
+      # Suno music generation engine versions (V6 family).
+      MODELS = %w[suno-v6 suno-v6-wild suno-v6-mini].freeze
       # Model versions that support sound effect generation (subset of MODELS).
-      SOUND_MODELS = %w[suno-v5 suno-v5.5].freeze
+      SOUND_MODELS = %w[suno-v6].freeze
       # Musical keys (major and minor) for sound effect generation.
       SOUND_KEYS = %w[
         Cm C#m Dm D#m Em Fm F#m Gm G#m Am A#m Bm
@@ -160,6 +160,11 @@ module RunApi
       class AddInstrumentalResponse < TextToMusicResponse; end
       # Result of adding vocals to a track.
       class AddVocalsResponse < TextToMusicResponse; end
+
+      # Result of a spoken audio generation task.
+      class TextToSpeechResponse < AsyncTaskResponse
+        optional :audios, [-> { Audio }]
+      end
 
       # Result of a sound effect generation task (uses SoundAudio instead of Audio).
       class TextToSoundResponse < AsyncTaskResponse

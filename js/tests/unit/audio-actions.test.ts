@@ -12,13 +12,13 @@ describe('audio actions', () => {
 
   it('posts the public request shapes', async () => {
     vi.mocked(http.request).mockResolvedValue({ id: 'task' });
-    const owned = { model: 'suno-v5', source_task_id: 'source', audio_id: 'audio' };
+    const owned = { model: 'suno-v6', source_task_id: 'source', audio_id: 'audio' };
     const samples = {
-      model: 'suno-v5', audio_url: 'https://file.runapi.ai/source.mp3',
+      model: 'suno-v6', audio_url: 'https://file.runapi.ai/source.mp3',
       prompt: 'Add a crisp handclap sample to the chorus', start_seconds: 5, end_seconds: 20,
     };
     const inspiration = {
-      model: 'suno-v5',
+      model: 'suno-v6',
       audio_urls: ['https://file.runapi.ai/inspiration-one.mp3', 'https://file.runapi.ai/inspiration-two.mp3'],
     };
 
@@ -37,7 +37,7 @@ describe('audio actions', () => {
   it('passes variation_category through on remaster', async () => {
     vi.mocked(http.request).mockResolvedValue({ id: 'task' });
     const params = {
-      model: 'suno-v5.5', source_task_id: 'source', audio_id: 'audio',
+      model: 'suno-v6', source_task_id: 'source', audio_id: 'audio',
       variation_category: 'high' as const,
     };
 

@@ -203,7 +203,7 @@ describe('Remaining Resources', () => {
       const replaceSection = new ReplaceSection(mockHttp);
       const result = await replaceSection.create({
         upload_url: 'https://cdn.runapi.ai/public/samples/music.mp3',
-        model: 'suno-v5.5',
+        model: 'suno-v6',
         lyrics: 'Guitar solo',
         full_lyrics: '[Verse] Guitar solo\n[Chorus] Epic return',
         tags: 'Rock',
@@ -218,7 +218,7 @@ describe('Remaining Resources', () => {
         {
           body: {
             upload_url: 'https://cdn.runapi.ai/public/samples/music.mp3',
-            model: 'suno-v5.5',
+            model: 'suno-v6',
             lyrics: 'Guitar solo',
             full_lyrics: '[Verse] Guitar solo\n[Chorus] Epic return',
             tags: 'Rock',
